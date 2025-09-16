@@ -1,103 +1,72 @@
-import Image from "next/image";
-
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div className="min-h-screen p-8 sm:p-16 animate-fade-in">
+      <main className="max-w-5xl mx-auto flex flex-col gap-10">
+  {/* Cabeçalho (Hero) */}
+        <section className="text-center md:text-left">
+          <h1 className="text-3xl md:text-5xl font-bold tracking-tight">
+            BD2 – Demo NoSQL com MongoDB
+          </h1>
+          <p className="mt-4 text-base md:text-lg opacity-80">
+            Aplicação simples para demonstrar operações CRUD, consultas com filtros e estatísticas usando um banco NoSQL (MongoDB Atlas) em uma aplicação Next.js.
+          </p>
+          <div className="mt-6 flex flex-col sm:flex-row gap-3">
+            <a
+              className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background font-medium text-sm sm:text-base h-11 px-6"
+              href="/tasks"
+            >
+              Abrir CRUD de Tarefas
+            </a>
+            <a
+              className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-11 px-6"
+              href="/api/tasks"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Ver API (JSON)
+            </a>
+          </div>
+        </section>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
+  {/* Destaques */}
+        <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="card p-4 animate-slide-up">
+            <h3 className="font-semibold">CRUD de Tarefas</h3>
+            <p className="text-sm opacity-80 mt-1">
+              Crie, liste, conclua e exclua tarefas. Campos flexíveis como tags, prioridade e notas mostram a natureza dinâmica do NoSQL.
+            </p>
+          </div>
+          <div className="card p-4 animate-slide-up">
+            <h3 className="font-semibold">Consultas e Filtros</h3>
+            <p className="text-sm opacity-80 mt-1">
+              Busque por título, filtre por status e por tag. Paginação simples com ordenação por data de criação.
+            </p>
+          </div>
+          <div className="card p-4 animate-slide-up">
+            <h3 className="font-semibold">Aggregation Pipeline</h3>
+            <p className="text-sm opacity-80 mt-1">
+              Estatísticas em tempo real por tags e prioridade, além de totais abertos e concluídos, usando agregações do MongoDB.
+            </p>
+          </div>
+        </section>
+
+  {/* Como funciona */}
+        <section className="card p-5 animate-slide-up">
+          <h2 className="text-xl font-semibold">Como funciona</h2>
+          <ul className="list-disc pl-6 mt-2 space-y-1 text-sm opacity-90">
+            <li>API REST no App Router: <code className="px-1 py-[1px] rounded bg-black/5 dark:bg-white/10">/api/tasks</code> e <code className="px-1 py-[1px] rounded bg-black/5 dark:bg-white/10">/api/tasks/[id]</code>.</li>
+            <li>Conexão com MongoDB Atlas via driver oficial, com cache de client em desenvolvimento.</li>
+            <li>Banco <b>banco-next</b>, coleção <b>tasks</b>.</li>
+            <li>Campos dinâmicos (NoSQL): <em>tags</em>, <em>priority</em>, <em>notes</em> armazenados conforme enviados.</li>
+            <li>Estatísticas com <code className="px-1 py-[1px] rounded bg-black/5 dark:bg:white/10">/api/tasks/stats</code> (facet/aggregate).</li>
+          </ul>
+        </section>
+
+  {/* Rodapé simples */}
+        <footer className="opacity-70 text-sm text-center md:text-right">
+          Projeto BD 2 — {new Date().getFullYear()}
+        </footer>
       </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
     </div>
   );
 }
